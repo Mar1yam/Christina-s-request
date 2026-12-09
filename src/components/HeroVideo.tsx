@@ -53,7 +53,7 @@ export function HeroVideo() {
           <video
             ref={videoRef}
             className="absolute inset-0 h-full w-full object-cover"
-            src="/video/hero-loop.mp4"
+            src={`${import.meta.env.BASE_URL}video/hero-loop.mp4`}
             poster={imgSrc(IMG.heroPoster, 1920)}
             autoPlay
             muted

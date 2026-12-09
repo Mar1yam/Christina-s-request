@@ -141,11 +141,14 @@ export const IMG = {
   },
 } satisfies Record<string, ImageAsset>
 
-export const wordmark = { src: '/images/wordmark-cream.png', width: 488, height: 251 }
-export const logoCircle = { src: '/images/logo-circle.png', width: 628, height: 615 }
+/** Prefix for files in public/ so they resolve under the deployment base path (e.g. /Christina-s-request/). */
+const BASE = import.meta.env.BASE_URL
+
+export const wordmark = { src: `${BASE}images/wordmark-cream.png`, width: 488, height: 251 }
+export const logoCircle = { src: `${BASE}images/logo-circle.png`, width: 628, height: 615 }
 
 export const imgSrc = (a: ImageAsset, w?: number) =>
-  `/images/${a.name}-${w ?? a.widths[a.widths.length - 1]}.webp`
+  `${BASE}images/${a.name}-${w ?? a.widths[a.widths.length - 1]}.webp`
 
 export const imgSrcSet = (a: ImageAsset) =>
-  a.widths.map((w) => `/images/${a.name}-${w}.webp ${w}w`).join(', ')
+  a.widths.map((w) => `${BASE}images/${a.name}-${w}.webp ${w}w`).join(', ')

@@ -11,8 +11,8 @@ export function ReelPlayer() {
     return (
       <video
         ref={ref}
-        src="/video/about-reel.mp4"
-        poster="/images/about-reel-poster-1280.webp"
+        src={`${import.meta.env.BASE_URL}video/about-reel.mp4`}
+        poster={`${import.meta.env.BASE_URL}images/about-reel-poster-1280.webp`}
         controls
         autoPlay
         playsInline
