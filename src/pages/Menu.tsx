@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import { categories } from '../data/menu'
 import type { Category, MenuDoc } from '../data/menu'
@@ -90,7 +90,21 @@ function MenuView({ menu, category }: { menu: MenuDoc; category: Category }) {
       </header>
 
       {menu.groups.map((g, i) => (
-        <MenuGroup key={(g.title ?? '') + i} group={g} review={review} hidePrices={past} />
+        <Fragment key={(g.title ?? '') + i}>
+          <MenuGroup group={g} review={review} hidePrices={past} />
+          {menu.photos && i === Math.ceil(menu.groups.length / 2) - 1 && (
+            <div className={`grid gap-3 pb-12 md:gap-8 lg:pb-16 ${menu.photos.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>
+              {menu.photos.map((ph) => (
+                <Img
+                  key={ph.image.name}
+                  asset={ph.image}
+                  sizes={menu.photos!.length === 3 ? '(min-width: 1024px) 30vw, 33vw' : '(min-width: 1024px) 45vw, 50vw'}
+                  className={`aspect-[4/5] w-full object-cover ${ph.position ?? ''}`}
+                />
+              ))}
+            </div>
+          )}
+        </Fragment>
       ))}
     </article>
   )

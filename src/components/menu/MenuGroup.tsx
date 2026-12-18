@@ -64,6 +64,19 @@ function MenuItem({ item, seasonal, review, hidePrices }: { item: Item; seasonal
 }
 
 export function MenuGroup({ group, review, hidePrices }: Props) {
+
+  const photos = group.photos?.length ? (
+    <div className="mt-6 grid max-w-md grid-cols-2 gap-3 lg:max-w-none lg:grid-cols-1 lg:gap-4">
+      {group.photos.map((ph) => (
+        <Img
+          key={ph.image.name}
+          asset={ph.image}
+          sizes="(min-width: 1024px) 17rem, 50vw"
+          className={`aspect-[4/3] w-full object-cover ${ph.position ?? ''}`}
+        />
+      ))}
+    </div>
+  ) : null
   return (
     <section className="grid gap-8 border-t border-charcoal/15 py-12 lg:grid-cols-[minmax(0,17rem)_1fr] lg:gap-16 lg:py-16">
       {group.title ? (
@@ -82,11 +95,12 @@ export function MenuGroup({ group, review, hidePrices }: Props) {
               className={`mt-6 aspect-[4/3] w-full max-w-xs object-cover lg:max-w-none ${group.imagePosition ?? ''}`}
             />
           )}
+          {photos}
           {review && group.flag && <Flag>{group.flag}</Flag>}
         </header>
       ) : (
         // untitled section: keep the list aligned with the other menus' item column
-        <div aria-hidden="true" className="hidden lg:block" />
+        photos ? <div className="[&>div]:mt-0">{photos}</div> : <div aria-hidden="true" className="hidden lg:block" />
       )}
       <ul
         className={`divide-y divide-charcoal/10 ${group.columns === 2 ? 'md:grid md:grid-cols-2 md:gap-x-14 md:divide-y-0 [&>li]:border-b [&>li]:border-charcoal/10' : ''}`}

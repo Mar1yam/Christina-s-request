@@ -47,6 +47,8 @@ export interface Group {
   flag?: string
   image?: ImageAsset
   imagePosition?: string
+  /** Photos shown in the section's left column, with the same treatment as `image`. */
+  photos?: { image: ImageAsset; position?: string }[]
   items: Item[]
 }
 
@@ -62,6 +64,8 @@ export interface MenuDoc {
   image?: ImageAsset
   imagePosition?: string
   accent?: Accent
+  /** Extra client photos shown as one row partway through the menu. */
+  photos?: { image: ImageAsset; position?: string }[]
   status: 'current' | 'past'
   draft?: boolean
   ctaLabel: string
@@ -98,6 +102,7 @@ export const categories: Category[] = [
         ],
         groups: [
           {
+            photos: [{ image: IMG.seafoodSaladTray }, { image: IMG.seafoodTrays }],
             items: [
               {
                 name: 'Charcuterie Board & Bites',
@@ -488,6 +493,7 @@ export const categories: Category[] = [
         details: ['Feeds six people'],
         image: IMG.boardsTable,
         imagePosition: 'object-center',
+        photos: [{ image: IMG.christmasBuffetBowls }, { image: IMG.christmasBuffetTable }, { image: IMG.christmasBuffetCups }],
         status: 'current',
         ctaLabel: 'Request a grazing table quote',
         sources: ['Grazing Menu 1.jpg and Grazing Menu 2.jpg (Nov 24, 2020): pages 1 and 2 of one menu.'],
@@ -596,8 +602,8 @@ export const categories: Category[] = [
         title: 'A Christmas Feast',
         description: 'Holiday drop-off and delivery catering.',
         details: ['Small serves 7 to 9 · Large serves 12 to 15', 'Entrées & sides: 6 or 12 large portions'],
-        image: IMG.christmasBoard,
-        imagePosition: 'object-[50%_40%]',
+        image: IMG.christmasBuffetTable,
+        imagePosition: 'object-[50%_55%]',
         accent: 'christmas',
         status: 'current',
         ctaLabel: 'Order the Christmas menu',

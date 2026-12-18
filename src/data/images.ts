@@ -139,6 +139,27 @@ export const IMG = {
     name: 'thanksgiving-table', widths: [640, 1280], width: 1717, height: 2576,
     alt: 'A Thanksgiving table seen from above with butternut squash soup, arancini and fall decor',
   },
+  // Client photos supplied 2026-12-18 (original names IMG_4143, IMG_4145, IMG_4226, IMG_4227, IMG_4231).
+  seafoodSaladTray: {
+    name: 'img-4143', widths: [640, 1086], width: 1086, height: 1448,
+    alt: 'A catering tray of seafood salad with shrimp, scallops, calamari, peppers and lemon slices',
+  },
+  seafoodTrays: {
+    name: 'img-4145', widths: [640, 1150], width: 1150, height: 1467,
+    alt: 'Catering trays of seasoned shrimp, lobster tails, mussels, corn and lemon',
+  },
+  christmasBuffetBowls: {
+    name: 'img-4226', widths: [640, 1106], width: 1106, height: 1528,
+    alt: 'Individual bowls in a tomato cream sauce on a Christmas buffet table, with a decorated tree behind',
+  },
+  christmasBuffetTable: {
+    name: 'img-4227', widths: [640, 1179], width: 1179, height: 1525,
+    alt: 'A Christmas buffet of focaccia sandwiches, sliders and individual dishes on tiered brown velvet',
+  },
+  christmasBuffetCups: {
+    name: 'img-4231', widths: [640, 1179], width: 1179, height: 1508,
+    alt: 'Cups of mashed potato topped with braised beef on a Christmas buffet, with a decorated tree behind',
+  },
 } satisfies Record<string, ImageAsset>
 
 /** Prefix for files in public/ so they resolve under the deployment base path (e.g. /Christina-s-request/). */

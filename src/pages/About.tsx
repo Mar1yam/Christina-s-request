@@ -25,6 +25,8 @@ const gallery = [
   { asset: IMG.boardsLine },
   { asset: IMG.dirtyMartini },
   { asset: IMG.ravioliTrio },
+  { asset: IMG.christmasBuffetTable },
+  { asset: IMG.seafoodTrays },
   { asset: IMG.potatoes },
   { asset: IMG.treeBox },
   { asset: IMG.gnocchi },
@@ -87,26 +89,22 @@ export default function About() {
       {/* CRAFT */}
       <section className="bg-cream pb-20 text-charcoal md:pb-28">
         <div className="container-x grid gap-16 lg:grid-cols-2 lg:gap-8">
-          <Reveal className="grid gap-8">
-            <div className="relative aspect-[4/3] w-full min-w-0">
-              <div className="absolute inset-y-0 left-0 w-[calc(50%-0.375rem)] overflow-hidden">
+          <Reveal className="grid gap-8 lg:col-span-2">
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <div className="relative aspect-[2/3] min-w-0 overflow-hidden">
                 <Img asset={IMG.seafoodRavioli} sizes="(min-width: 1024px) 22vw, 50vw" className="absolute inset-0 h-full w-full object-cover object-[50%_55%]" />
               </div>
-              <div className="absolute inset-y-0 right-0 w-[calc(50%-0.375rem)] overflow-hidden">
+              <div className="relative aspect-[2/3] min-w-0 overflow-hidden">
                 <Img asset={IMG.pestoPasta} sizes="(min-width: 1024px) 22vw, 50vw" className="absolute inset-0 h-full w-full object-cover object-[50%_50%]" />
               </div>
-            </div>
-          </Reveal>
-          <Reveal className="grid gap-8 lg:mt-24" delay={120}>
-            <div className="relative aspect-[4/3] w-full min-w-0">
-              <div className="absolute inset-y-0 left-0 w-[calc(50%-0.375rem)] overflow-hidden">
+              <div className="relative aspect-[2/3] min-w-0 overflow-hidden">
                 <Img asset={IMG.ravioliTrio} sizes="(min-width: 1024px) 22vw, 50vw" className="absolute inset-0 h-full w-full object-cover object-[35%_50%]" />
               </div>
-              <div className="absolute inset-y-0 right-0 w-[calc(50%-0.375rem)] overflow-hidden">
+              <div className="relative aspect-[2/3] min-w-0 overflow-hidden">
                 <Img asset={IMG.ravioli} sizes="(min-width: 1024px) 22vw, 50vw" className="absolute inset-0 h-full w-full object-cover object-center" />
               </div>
             </div>
-            <div className="lg:pr-12">
+            <div className="lg:ml-[calc(50%+1rem)] lg:pr-12">
               <p className="eyebrow mb-4 text-gold-ink">Pasta</p>
               <p className="text-base leading-relaxed text-charcoal/80">
                 Handmade fettuccine, ravioli and gnocchi, shaped by hand.
@@ -148,7 +146,7 @@ export default function About() {
         <div className="container-x">
           <Reveal className="mb-12 max-w-xl">
             <p className="eyebrow mb-5 text-gold-ink">Gallery</p>
-            <h2 className="display text-4xl md:text-5xl">From the kitchen and the table.</h2>
+            <h2 className="display text-4xl md:text-5xl">A taste of Boujee Foods.</h2>
           </Reveal>
           <Gallery items={gallery} />
         </div>
