@@ -1,0 +1,14 @@
+{
+  // AWS Amplify (Gen 3) build settings for https://boujeefoods.ca
+  // These override the build settings in the Amplify console.
+  "name": "boujee-foods",
+  "deploy": {
+    "install": "npm ci",
+    // Served from the domain root on Amplify (the GitHub Pages preview uses /Christina-s-request/).
+    // SITE_URL fills the canonical, Open Graph and sitemap addresses.
+    "build": "BASE_PATH=/ SITE_URL=https://boujeefoods.ca npm run build",
+    "output_directory": "dist"
+  },
+  // React Router handles /about, /menu, /events in the browser: serve index.html for those paths.
+  "spa_fallback": "/index.html"
+}
