@@ -5,8 +5,11 @@
   "deploy": {
     "install": "npm ci",
     // Served from the domain root on Amplify (the GitHub Pages preview uses /Christina-s-request/).
-    // SITE_URL fills the canonical, Open Graph and sitemap addresses.
-    "build": "BASE_PATH=/ SITE_URL=https://boujeefoods.ca npm run build",
+    // SITE_URL fills the canonical, Open Graph (link preview) and sitemap addresses. It must be an address that
+    // already serves this site, or iMessage etc. can't load the preview image. Until boujeefoods.ca is connected
+    // to Amplify it defaults to the Amplify address; afterwards set SITE_URL=https://boujeefoods.ca in the
+    // Amplify environment variables (or change the default below) and redeploy.
+    "build": "BASE_PATH=/ SITE_URL=${SITE_URL:-https://boujee-foods.amplify.app} npm run build",
     "output_directory": "dist"
   },
   // React Router handles /about, /menu, /events in the browser: serve index.html for those paths.
